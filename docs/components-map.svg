@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <style>
+      .t{font-size:17px;font-weight:700;fill:#1d2433}.s{font-size:13px;fill:#374151}.h{font-size:14px;font-weight:700;fill:#6b7280;letter-spacing:1px}
+      .l{stroke:#444;stroke-width:1.8;fill:none;marker-end:url(#a)}.lab{font-size:12px;fill:#374151;font-style:italic}
+    </style>
+  </defs>
+  <rect width="1400" height="900" fill="#ffffff"/>
+  <text x="700" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#1d2433">Components Map — Mutual Fund Performance Tracker (Meera)</text>
+  <text x="700" y="64" text-anchor="middle" class="s">Next.js on Vercel · Supabase (Postgres) · Gemini Flash · live public data (AMFI / mfapi.in, Yahoo Finance indices, Google News RSS / GNews)</text>
+
+  <!-- column headers -->
+  <text x="130" y="105" class="h" text-anchor="middle">EXTERNAL DATA</text>
+  <text x="560" y="105" class="h" text-anchor="middle">VERCEL — SERVER (lib/ + API routes)</text>
+  <text x="1000" y="105" class="h" text-anchor="middle">AI</text>
+  <text x="1250" y="105" class="h" text-anchor="middle">STORAGE / OUTPUT</text>
+
+  <!-- external sources -->
+  <g>
+    <rect x="20" y="125" width="220" height="90" rx="10" fill="#e7f0ff" stroke="#3b5bdb"/>
+    <text x="130" y="152" text-anchor="middle" class="t">mfapi.in</text>
+    <text x="130" y="174" text-anchor="middle" class="s">Daily NAV history</text>
+    <text x="130" y="192" text-anchor="middle" class="s">per AMFI scheme code</text>
+
+    <rect x="20" y="235" width="220" height="90" rx="10" fill="#e7f0ff" stroke="#3b5bdb"/>
+    <text x="130" y="262" text-anchor="middle" class="t">AMFI NAVAll.txt</text>
+    <text x="130" y="284" text-anchor="middle" class="s">All schemes by SEBI</text>
+    <text x="130" y="302" text-anchor="middle" class="s">category → peer list</text>
+
+    <rect x="20" y="345" width="220" height="90" rx="10" fill="#e7f0ff" stroke="#3b5bdb"/>
+    <text x="130" y="372" text-anchor="middle" class="t">Yahoo Finance</text>
+    <text x="130" y="394" text-anchor="middle" class="s">Nifty 50 / Midcap 150 /</text>
+    <text x="130" y="412" text-anchor="middle" class="s">Smallcap 100 / NASDAQ 100</text>
+
+    <rect x="20" y="455" width="220" height="90" rx="10" fill="#e7f0ff" stroke="#3b5bdb"/>
+    <text x="130" y="482" text-anchor="middle" class="t">News API</text>
+    <text x="130" y="504" text-anchor="middle" class="s">GNews (key) or</text>
+    <text x="130" y="522" text-anchor="middle" class="s">Google News RSS (7 days)</text>
+  </g>
+
+  <!-- server modules -->
+  <g>
+    <rect x="330" y="125" width="220" height="90" rx="10" fill="#fff7e6" stroke="#b45309"/>
+    <text x="440" y="152" text-anchor="middle" class="t">mfapi.ts + returns.ts</text>
+    <text x="440" y="174" text-anchor="middle" class="s">Fetch NAVs, compute</text>
+    <text x="440" y="192" text-anchor="middle" class="s">1W / 1M / YTD returns</text>
+
+    <rect x="330" y="235" width="220" height="90" rx="10" fill="#fff7e6" stroke="#b45309"/>
+    <text x="440" y="262" text-anchor="middle" class="t">category.ts</text>
+    <text x="440" y="284" text-anchor="middle" class="s">Category average from</text>
+    <text x="440" y="302" text-anchor="middle" class="s">1 Direct-Growth fund / AMC</text>
+
+    <rect x="330" y="345" width="220" height="90" rx="10" fill="#fff7e6" stroke="#b45309"/>
+    <text x="440" y="372" text-anchor="middle" class="t">benchmarks.ts</text>
+    <text x="440" y="394" text-anchor="middle" class="s">Index returns; fallback =</text>
+    <text x="440" y="412" text-anchor="middle" class="s">index-fund NAV proxy</text>
+
+    <rect x="330" y="455" width="220" height="90" rx="10" fill="#fff7e6" stroke="#b45309"/>
+    <text x="440" y="482" text-anchor="middle" class="t">news.ts</text>
+    <text x="440" y="504" text-anchor="middle" class="s">Market &amp; macro headlines,</text>
+    <text x="440" y="522" text-anchor="middle" class="s">de-duplicated</text>
+
+    <rect x="610" y="270" width="250" height="200" rx="12" fill="#fde8e8" stroke="#b42318" stroke-width="2"/>
+    <text x="735" y="300" text-anchor="middle" class="t">pipeline.ts</text>
+    <text x="735" y="326" text-anchor="middle" class="s">runDaily(): store latest NAVs</text>
+    <text x="735" y="350" text-anchor="middle" class="s">runWeekly():</text>
+    <text x="735" y="370" text-anchor="middle" class="s">1. fund stats vs benchmark</text>
+    <text x="735" y="388" text-anchor="middle" class="s">   &amp; category (Δ in % pts)</text>
+    <text x="735" y="406" text-anchor="middle" class="s">2. market context + news</text>
+    <text x="735" y="424" text-anchor="middle" class="s">3. last 4 weeks' trend</text>
+    <text x="735" y="442" text-anchor="middle" class="s">4. Gemini → save → email</text>
+
+    <rect x="610" y="580" width="250" height="110" rx="10" fill="#eef1fb" stroke="#3b5bdb"/>
+    <text x="735" y="606" text-anchor="middle" class="t">API routes</text>
+    <text x="735" y="628" text-anchor="middle" class="s">/api/cron/daily · /api/cron/weekly</text>
+    <text x="735" y="648" text-anchor="middle" class="s">/api/report/generate (button)</text>
+    <text x="735" y="668" text-anchor="middle" class="s">/api/funds  GET · POST · DELETE</text>
+
+    <rect x="610" y="125" width="250" height="100" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="6 4"/>
+    <text x="735" y="152" text-anchor="middle" class="t">Vercel Cron (vercel.json)</text>
+    <text x="735" y="176" text-anchor="middle" class="s">Daily 22:00 IST → NAV fetch</text>
+    <text x="735" y="196" text-anchor="middle" class="s">Saturday 07:00 IST → report</text>
+  </g>
+
+  <!-- AI -->
+  <rect x="900" y="300" width="200" height="140" rx="12" fill="#ecfdf3" stroke="#16794a" stroke-width="2"/>
+  <text x="1000" y="330" text-anchor="middle" class="t">Gemini Flash</text>
+  <text x="1000" y="354" text-anchor="middle" class="s">gemini.ts · JSON schema</text>
+  <text x="1000" y="374" text-anchor="middle" class="s">3-sentence summary / fund</text>
+  <text x="1000" y="394" text-anchor="middle" class="s">market summary</text>
+  <text x="1000" y="414" text-anchor="middle" class="s">verdict (3 fixed options)</text>
+
+  <!-- storage -->
+  <rect x="1150" y="125" width="230" height="200" rx="12" fill="#f0fdf4" stroke="#16794a"/>
+  <text x="1265" y="152" text-anchor="middle" class="t">Supabase Postgres</text>
+  <text x="1265" y="178" text-anchor="middle" class="s">funds (scheme codes)</text>
+  <text x="1265" y="200" text-anchor="middle" class="s">daily_navs</text>
+  <text x="1265" y="222" text-anchor="middle" class="s">reports (verdict, market)</text>
+  <text x="1265" y="244" text-anchor="middle" class="s">weekly_snapshots</text>
+  <text x="1265" y="266" text-anchor="middle" class="s">(returns, bench, category,</text>
+  <text x="1265" y="286" text-anchor="middle" class="s">AI summary → trends)</text>
+
+  <rect x="1150" y="420" width="230" height="150" rx="12" fill="#eef1fb" stroke="#3b5bdb"/>
+  <text x="1265" y="448" text-anchor="middle" class="t">Next.js dashboard</text>
+  <text x="1265" y="472" text-anchor="middle" class="s">Verdict banner, index cards</text>
+  <text x="1265" y="492" text-anchor="middle" class="s">Fund cards: fund vs bench</text>
+  <text x="1265" y="512" text-anchor="middle" class="s">vs category + sparkline</text>
+  <text x="1265" y="532" text-anchor="middle" class="s">Past reports history</text>
+
+  <rect x="1150" y="610" width="230" height="80" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="6 4"/>
+  <text x="1265" y="640" text-anchor="middle" class="t">Email (optional)</text>
+  <text x="1265" y="662" text-anchor="middle" class="s">Resend → Meera's inbox</text>
+
+  <!-- Meera -->
+  <rect x="900" y="740" width="480" height="110" rx="12" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+  <text x="1140" y="772" text-anchor="middle" class="t">Meera (browser)</text>
+  <text x="1140" y="798" text-anchor="middle" class="s">Reads the Saturday report · "Generate now" button</text>
+  <text x="1140" y="820" text-anchor="middle" class="s">Add / remove a fund by scheme code (no code change)</text>
+
+  <!-- arrows: sources -> modules -->
+  <path class="l" d="M240 170 H328"/><path class="l" d="M240 280 H328"/><path class="l" d="M240 390 H328"/><path class="l" d="M240 500 H328"/>
+  <path class="l" d="M550 170 C590 170 590 300 608 300"/>
+  <path class="l" d="M550 280 C580 280 580 340 608 340"/>
+  <path class="l" d="M550 390 C580 390 580 400 608 400"/>
+  <path class="l" d="M550 500 C590 500 590 440 608 440"/>
+  <path class="l" d="M735 225 V268"/><text x="745" y="252" class="lab">triggers</text>
+  <path class="l" d="M735 578 V472"/><text x="745" y="530" class="lab">calls</text>
+  <!-- pipeline <-> gemini -->
+  <path class="l" d="M860 350 H898"/><path class="l" d="M900 400 H862"/>
+  <text x="866" y="342" class="lab">data</text><text x="866" y="418" class="lab">JSON</text>
+  <!-- pipeline -> supabase -->
+  <path class="l" d="M860 300 C1000 240 1060 230 1148 230"/><text x="960" y="245" class="lab">insert report + snapshots</text>
+  <!-- supabase -> dashboard -->
+  <path class="l" d="M1265 325 V418"/><text x="1275" y="375" class="lab">reads</text>
+  <path class="l" d="M860 460 C1000 600 1050 650 1148 650"/>
+  <!-- meera -->
+  
+  <path class="l" d="M1385 738 C1395 700 1395 600 1382 545"/><text x="1340" y="725" class="lab">views</text>
+  <path class="l" d="M900 795 C760 795 735 760 735 692"/><text x="760" y="770" class="lab">add/remove fund, generate</text>
+  <path class="l" d="M610 640 C470 640 440 600 440 547" stroke-dasharray="5 4"/><text x="430" y="620" class="lab">/api/funds validates code via mfapi</text>
+</svg>
