@@ -40,7 +40,7 @@ Rules:
 export async function writeReport(payload: unknown): Promise<{ report: AiReport; model: string }> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY not set");
-  github.com/abhiramupadhyayula-bit/mf-tracker/edit/main/lib/gemini.ts
+    const models = [process.env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3-flash-preview"].filter(Boolean) as string[];
   const errors: string[] = [];
   const attempts = [...new Set(models)].flatMap((m) => [m, m]); // each model twice
   for (let i = 0; i < attempts.length; i++) {
