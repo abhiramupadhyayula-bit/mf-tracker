@@ -40,9 +40,12 @@ Rules:
 export async function writeReport(payload: unknown): Promise<{ report: AiReport; model: string }> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY not set");
-  const models = [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-flash-latest"].filter(Boolean) as string[];
-  let lastErr: unknown;
-  for (const model of [...new Set(models)]) {
+  const models = [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-2.0-flash"].filter(Boolean) as string[];
+  const errors: string[] = [];
+  const attempts = [...new Set(models)].flatMap((m) => [m, m]); // each model twice
+  for (let i = 0; i < attempts.length; i++) {
+    const model = attempts[i];
+    if (i > 0) await new Promise((r) => setTimeout(r, 2500));
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST",
@@ -60,9 +63,9 @@ export async function writeReport(payload: unknown): Promise<{ report: AiReport;
       if (!VERDICTS.includes(report.verdict)) report.verdict = "No action needed";
       return { report, model };
     } catch (e) {
-      lastErr = e;
+      errors.push(String(e).slice(0, 160));
       console.warn(String(e));
     }
   }
-  throw lastErr;
+  throw new Error("Gemini busy/unavailable, tried: " + errors.join(" | "));
 }
